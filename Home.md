@@ -5,10 +5,12 @@ PocketmineMV is a high-performance fork of PocketMine-MP 5 for Bedrock Edition. 
 ## Pages
 
 - [[PrimitiveShapes API]] (native client vector shapes: boxes, text, spheres, line renderers, entity attach & 3d rotation)
+- [[ClientInputLocks API]] (native C++ client input lock controls: movement, camera rotation, jump, attack)
 - [[Multi-Version Protocol]] (native multi-version client protocol support)
 - [[Command Overloading]] (native Bedrock command overloads, subcommands, and item autocompletion)
 - [[Performance & Memory Optimizations]] (non-ticking chunk memory unloader)
 - [[Vibrant Visuals & Graphics]] (client shader toggles in pocketmine.yml and events)
+- [[Built-in Permission Commands]] (core implementation of /checkperm and /listperms)
 - [[Building & Deployment]] (compiling with compile.bat and running a server)
 
 ## Key Differences from Stock PMMP 5
@@ -16,12 +18,14 @@ PocketmineMV is a high-performance fork of PocketMine-MP 5 for Bedrock Edition. 
 | Feature | Stock PMMP 5 | PocketmineMV |
 |---|---|---|
 | Client Vector Rendering | Particles or Fake ArmorStands | Native PrimitiveShapesAPI (0 entities) |
+| Client Input Locks | Event cancellation + Rubberband | Native ClientInputLocksAPI (0 lag / C++ engine lock) |
 | Multi-Version Protocol | Single protocol version lock | Multi-Version protocol engine (MV) |
 | Command Overloads | Manual string parsing | Type-safe Closure reflection & Bedrock UI hints |
 | Item Autocomplete | Basic string matching | Canonical Bedrock item dictionary with client icons |
 | Chunk Memory Footprint | Keeps all view distance chunks in RAM | Unloads non-ticking chunks (up to 90% RAM reduction) |
 | Case-Insensitive Commands | Case-sensitive (/gamemode only) | Case-insensitive (/GAMEMODE, /GaMeMoDe) |
 | Shader / Visual Toggles | Uncontrolled | Configurable via pocketmine.yml and event API |
+| Permission Inspector | DevTools plugin required | Native /checkperm & /listperms in core |
 
 ## Upgrading from Stock PMMP 5
 
