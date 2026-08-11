@@ -9,7 +9,6 @@ PocketmineMV is a high-performance fork of PocketMine-MP 5 for Bedrock Edition. 
 - [[Command Overloading]] (native Bedrock command overloads, subcommands, and item autocompletion)
 - [[Performance & Memory Optimizations]] (non-ticking chunk memory unloader)
 - [[Vibrant Visuals & Graphics]] (client shader toggles in pocketmine.yml and events)
-- [[Built-in Permission Commands]] (core implementation of /checkperm and /listperms)
 - [[Building & Deployment]] (compiling with compile.bat and running a server)
 
 ## Key Differences from Stock PMMP 5
@@ -23,7 +22,6 @@ PocketmineMV is a high-performance fork of PocketMine-MP 5 for Bedrock Edition. 
 | Chunk Memory Footprint | Keeps all view distance chunks in RAM | Unloads non-ticking chunks (up to 90% RAM reduction) |
 | Case-Insensitive Commands | Case-sensitive (/gamemode only) | Case-insensitive (/GAMEMODE, /GaMeMoDe) |
 | Shader / Visual Toggles | Uncontrolled | Configurable via pocketmine.yml and event API |
-| Permission Inspector | DevTools plugin required | Native /checkperm & /listperms in core |
 
 ## Upgrading from Stock PMMP 5
 
