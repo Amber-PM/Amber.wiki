@@ -26,7 +26,7 @@ Requirements:
 
 Steps:
 ```bash
-git clone https://github.com/vapebw/PocketmineMV.git
+git clone https://github.com/PocketmineMV/PocketmineMV.git
 cd PocketmineMV
 
 # Install dependencies and build classmap
