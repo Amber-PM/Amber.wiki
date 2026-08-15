@@ -10,7 +10,6 @@ AmberPM is a high-performance fork of PocketMine-MP 5 for Bedrock Edition. It st
 - [[Command Overloading]] (native Bedrock command overloads, subcommands, and item autocompletion)
 - [[Performance & Memory Optimizations]] (non-ticking chunk memory unloader)
 - [[Vibrant Visuals & Graphics]] (client shader toggles in pocketmine.yml and events)
-- [[Built-in Permission Commands]] (core implementation of /checkperm and /listperms)
 - [[Building & Deployment]] (compiling with compile.bat and running a server)
 
 ## Key Differences from Stock PMMP 5
