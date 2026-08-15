@@ -1,6 +1,6 @@
-# PocketmineMV Wiki
+# AmberPM Wiki
 
-PocketmineMV is a high-performance fork of PocketMine-MP 5 for Bedrock Edition. It stays close to stock PMMP while adding native client features, developer APIs, and memory optimizations.
+AmberPM is a high-performance fork of PocketMine-MP 5 for Bedrock Edition. It stays close to stock PMMP while adding native client features, developer APIs, and memory optimizations.
 
 ## Pages
 
@@ -10,11 +10,12 @@ PocketmineMV is a high-performance fork of PocketMine-MP 5 for Bedrock Edition. 
 - [[Command Overloading]] (native Bedrock command overloads, subcommands, and item autocompletion)
 - [[Performance & Memory Optimizations]] (non-ticking chunk memory unloader)
 - [[Vibrant Visuals & Graphics]] (client shader toggles in pocketmine.yml and events)
+- [[Built-in Permission Commands]] (core implementation of /checkperm and /listperms)
 - [[Building & Deployment]] (compiling with compile.bat and running a server)
 
 ## Key Differences from Stock PMMP 5
 
-| Feature | Stock PMMP 5 | PocketmineMV |
+| Feature | Stock PMMP 5 | AmberPM |
 |---|---|---|
 | Client Vector Rendering | Particles or Fake ArmorStands | Native PrimitiveShapesAPI (0 entities) |
 | Client Input Locks | Event cancellation + Rubberband | Native ClientInputLocksAPI (0 lag / C++ engine lock) |
@@ -24,10 +25,11 @@ PocketmineMV is a high-performance fork of PocketMine-MP 5 for Bedrock Edition. 
 | Chunk Memory Footprint | Keeps all view distance chunks in RAM | Unloads non-ticking chunks (up to 90% RAM reduction) |
 | Case-Insensitive Commands | Case-sensitive (/gamemode only) | Case-insensitive (/GAMEMODE, /GaMeMoDe) |
 | Shader / Visual Toggles | Uncontrolled | Configurable via pocketmine.yml and event API |
+| Permission Inspector | DevTools plugin required | Native /checkperm & /listperms in core |
 
 ## Upgrading from Stock PMMP 5
 
-PocketmineMV is a drop-in replacement for PocketMine-MP.phar.
+AmberPM is a drop-in replacement for PocketMine-MP.phar.
 
-1. Replace your PocketMine-MP.phar with the compiled PocketmineMV phar.
+1. Replace your PocketMine-MP.phar with the compiled AmberPM phar.
 2. Restart your server. All existing plugins and configurations will continue to work.
