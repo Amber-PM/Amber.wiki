@@ -1,10 +1,10 @@
 # Building & Deployment
 
-Guide on compiling PocketmineMV and running a server.
+Guide on compiling AmberPM and running a server.
 
 ## Quick Build (Windows)
 
-The easiest way to compile PocketmineMV on Windows is using `compile.bat` in the root directory.
+The easiest way to compile AmberPM on Windows is using `compile.bat` in the root directory.
 
 Run from command prompt:
 
@@ -26,7 +26,7 @@ Requirements:
 
 Steps:
 ```bash
-git clone https://github.com/PocketmineMV/PocketmineMV.git
+git clone https://github.com/Amber-PM/PocketmineMV.git
 cd PocketmineMV
 
 # Install dependencies and build classmap
@@ -54,9 +54,9 @@ Linux / macOS:
 
 ## Verification
 
-After starting the server, check console output to verify PocketmineMV engine loading:
+After starting the server, check console output to verify AmberPM engine loading:
 
 ```text
 [Server thread/INFO]: Starting Minecraft: Bedrock Edition server version 1.26.40
-[Server thread/INFO]: This server is running PocketmineMV
+[Server thread/INFO]: This server is running AmberPM
 ```
