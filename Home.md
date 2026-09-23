@@ -4,6 +4,7 @@ AmberPM is a high-performance fork of PocketMine-MP 5 for Bedrock Edition. It st
 
 ## Pages
 
+- [[Camera API]] (custom presets and inheritance, per-player camera controls, entity targeting and attachment, fades, shake, and FOV)
 - [[PrimitiveShapes API]] (native client vector shapes: boxes, text, spheres, line renderers, entity attach & 3d rotation)
 - [[ClientInputLocks API]] (native C++ client input lock controls: movement, camera rotation, jump, attack)
 - [[Multi-Version Protocol]] (native multi-version client protocol support)
@@ -16,6 +17,7 @@ AmberPM is a high-performance fork of PocketMine-MP 5 for Bedrock Edition. It st
 
 | Feature | Stock PMMP 5 | AmberPM |
 |---|---|---|
+| Camera Control | Plugin commands or custom packets | Native presets, transitions, entity tracking and attachment, FOV, fades, and shake |
 | Client Vector Rendering | Particles or Fake ArmorStands | Native PrimitiveShapesAPI (0 entities) |
 | Client Input Locks | Event cancellation + Rubberband | Native ClientInputLocksAPI (0 lag / C++ engine lock) |
 | Multi-Version Protocol | Single protocol version lock | Multi-Version protocol engine (MV) |
