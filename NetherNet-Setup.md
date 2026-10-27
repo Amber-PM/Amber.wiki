@@ -1,6 +1,6 @@
 # NetherNet Setup
 
-Minecraft 26.60 removed RakNet from the client. New players join over **NetherNet** (WebRTC), older versions still use RakNet. AmberPM runs both at the same time.
+Minecraft 26.60 removed RakNet from the client. Clients from 26.50 on join over **NetherNet** (WebRTC), older versions still use RakNet. AmberPM runs both at the same time.
 
 NetherNet needs two things open:
 
@@ -55,7 +55,7 @@ network:
     advertised-address: 1.2.3.4
 ```
 
-Only 26.60+ clients can join in this mode.
+Only 26.50+ clients can join in this mode. Older versions need RakNet, so use two ports if they matter.
 
 ### Windows with `ice-udp-mux`
 Also set `ice-bind-address` to the LAN IPv4 of the machine. Wildcard addresses are rejected.
@@ -84,7 +84,7 @@ The server creates `nethernet.key` on first start. Players trust this key. If it
 | `max-per-ip is reached` | Too many players from one IP, raise `network.nethernet.max-per-ip` |
 | `WebRTC runtime is missing` | Old PHP binaries, install r3 or newer |
 
-Players on 26.52 or older that fail to join are on RakNet; check UDP `server-port` and `raknet-port`.
+Players older than 26.50 that fail to join are on RakNet; check UDP `server-port` and `raknet-port`.
 
 ## Easy Way
 If you have an AI available, drop the 'NetherNet-AI-Guide.md' from 'docs/'
