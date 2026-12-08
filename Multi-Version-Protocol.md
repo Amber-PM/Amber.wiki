@@ -1,44 +1,43 @@
-# Performance & Memory Optimizations
+# Multi-Version Protocol
 
-PocketmineMV includes core-level memory and CPU optimizations designed for high-player servers.
+Clients on different Bedrock versions play on the same server at the same time. No proxy or plugin is needed.
 
-## Architecture: Stock PMMP Chunk Memory vs Non-Ticking Chunk Unloader
+## Supported versions
 
-| Aspect | Stock PMMP 5 | PocketmineMV |
-|---|---|---|
-| View Distance Chunks | Kept active in server RAM indefinitely | Unloaded from RAM after sending bytes to client |
-| Memory Scaling | Exponential RAM usage on view-distance > 8 | Up to 90% RAM reduction on high render distances |
-| Ticking Chunks | Ticks all chunks in render distance | Ticks only chunks within `simulation-distance` |
-| Command Resolution | Strict case-sensitive matching | O(1) Case-insensitive command resolution map |
+| Client | Protocol IDs |
+|---|---|
+| 1.20.x | 589, 594, 618, 622, 630, 649, 662, 671 |
+| 1.21.0 to 1.21.50 | 685, 686, 712, 729, 748, 766 |
+| 1.21.60 to 1.21.130 | 776, 786, 800, 818, 819, 827, 844, 859, 860, 898 |
+| 26.0 to 26.30 | 924, 944, 975, 1001 |
+| 26.40 to 26.60 | 2168, 2169, 2192, 2193, 2225 |
 
-## Non-Ticking Chunk Memory Unloader
+Clients on 26.50 and newer connect over NetherNet: see [[NetherNet Setup]].
 
-In stock PMMP 5, every chunk within a player's view distance is loaded into server memory and kept active in RAM. On high render distances (e.g. 16-32 chunks), server RAM scales exponentially.
+## Limiting versions
 
-PocketmineMV implements a non-ticking chunk unloading system (ported from Altay PR #14 by remminiscent).
-
-- **Simulation Distance:** Chunks within simulation distance tick normally (entities, redstone, crop growth, block updates).
-- **View Distance Chunks:** Chunks outside simulation distance but inside render distance are loaded, sent to the client for rendering, and immediately dropped from server memory if they have no active ticking requirement.
-
-This reduces active server chunk RAM usage by up to 90% when render distance is higher than simulation distance, allowing players to have high visual render distances without causing Out-Of-Memory (OOM) crashes.
-
-## Case-Insensitive Command Resolution
-
-Stock PMMP command resolution relies strictly on exact lowercased string matches. Commands typed with uppercase characters (e.g. `/GAMEMODE CREATIVE`, `/Give @p diamond`) fail or require plugin wrappers.
-
-PocketmineMV implements case-insensitive command matching in `CommandMap` and `Player::onCommand()`. Lookups are normalized using lowercasing maps in O(1) time without wasting CPU or failing valid commands.
-
-## Recommended Server Configuration
-
-To get maximum memory savings with PocketmineMV, configure separate view and simulation distances in `pocketmine.yml`:
+In `pocketmine.yml`:
 
 ```yaml
-player:
-  # Distance in chunks around the player that will be ticked
-  simulation-distance: 4
-
-  # Visual render distance sent to client
-  view-distance: 12
+network:
+  # Reject these protocol IDs
+  disabled-protocols: [589, 594]
+  # If not empty, accept only these
+  allowed-protocols: []
 ```
 
-Only 4 chunks radius around players will tick in RAM, while 12 chunks radius will render visually on clients without consuming server memory.
+The `/protocols` command lists every protocol, whether it is accepted, and how many players are using it.
+
+## In plugins
+
+Some features only exist on newer clients. Check the player's protocol before relying on them:
+
+```php
+use pocketmine\network\mcpe\protocol\ProtocolInfo;
+
+if($player->getNetworkSession()->getProtocolId() >= ProtocolInfo::PROTOCOL_1_21_90){
+    // newer client
+}
+```
+
+If you send packets yourself, remember that each player may need a different encoding or runtime IDs.

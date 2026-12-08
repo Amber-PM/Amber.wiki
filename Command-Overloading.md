@@ -1,105 +1,87 @@
-# Command Overloading Engine
+# Command Overloading
 
-`OverloadedCommand` maps PHP Closure parameter signatures directly to client-side Bedrock command overload structures, autocompleters, and type parsers.
+Extend `OverloadedCommand` and give one closure per signature. AmberPM parses the arguments, calls the matching closure and sends the signatures to the client for autocompletion.
 
-## Architecture: Traditional Commands vs OverloadedCommand
-
-| Aspect | Traditional PMMP Command | OverloadedCommand Engine |
-|---|---|---|
-| Argument Parsing | Manual string array token parsing ($args[0], $args[1]) | Automatic PHP type parsing (Player, float, int, Item, Vector3) |
-| Client Autocomplete | Single string hint or manual enum data packets | Native Bedrock client syntax hints, target selectors & item icons |
-| Syntax Validation | Custom if-checks for argument count & types | Automatic type-checking & typed error responses |
-| Overload Branching | Single `onCommand` method with nested switch/if statements | Multiple type-safe Closure handlers |
-| Permissions | Global command permission check | Independent permission requirements per overload branch |
-
-## Usage Example
+## Example
 
 ```php
-namespace myplugin\command;
-
 use pocketmine\command\CommandSender;
 use pocketmine\command\OverloadedCommand;
 use pocketmine\command\overload\ItemArgumentParser;
+use pocketmine\command\overload\attribute\IntRange;
 use pocketmine\item\Item;
 use pocketmine\player\Player;
 
-class TeleportCommand extends OverloadedCommand{
+class KitCommand extends OverloadedCommand{
 
     public function __construct(){
-        parent::__construct("tp", "Teleport command", "/tp <target>");
+        parent::__construct("kit", "Give items");
+        $this->setPermission("myplugin.kit");
 
-        // Overload 1: /tp <target: Player>
-        $this->addOverload(function(Player $sender, Player $target) : void {
-            $sender->teleport($target->getPosition());
-            $sender->sendMessage("Teleported to " . $target->getName());
-        });
-
-        // Overload 2: /tp <target: Player> <x: float> <y: float> <z: float>
-        $this->addOverload(function(CommandSender $sender, Player $target, float $x, float $y, float $z) : void {
-            $target->teleport($target->getPosition()->withComponents($x, $y, $z));
-            $sender->sendMessage("Teleported " . $target->getName() . " to coordinates.");
-        }, permission: "myplugin.teleport.others");
+        // /kit <target> <item> [amount]
+        $this->addOverload(
+            function(CommandSender $sender, Player $target, Item $item, #[IntRange(1, 64)] int $amount = 1) : void{
+                $target->getInventory()->addItem($item->setCount($amount));
+            },
+            explicitParsers: ["item" => new ItemArgumentParser()]
+        );
     }
 }
 ```
 
-## Supported Closure Parameter Types
+Register it like any command: `$this->getServer()->getCommandMap()->register("myplugin", new KitCommand());`. As with every PocketMine-MP command, it must have a permission, declared in `plugin.yml`.
 
-`CommandOverload` inspects parameter typehints to select standard parsers:
+## Rules
 
-| PHP Closure Typehint | Bedrock Client Autocomplete UI | Parsed Result |
-|---|---|---|
-| Player | Target selector (@a, @p, player names) | Player instance |
-| int | Integer numerical input | int |
-| float | Coordinate / Float input | float |
-| string | String token | string |
-| bool | true / false enum | bool |
-| Vector3 | World position (~ ~ ~ or absolute coords) | Vector3 instance |
+- The first closure parameter is the sender. Typing it as `Player` hides that overload from the console.
+- Every other parameter needs a type.
+- Optional parameters go last. Give them a default value.
+- `addOverload($handler, permission: "...")` adds a permission to one overload.
 
-## Custom Explicit Argument Parsers
+## Argument types
 
-For custom argument parsing (like Bedrock item autocomplete for `/give`), pass `$explicitParsers` array as the 3rd argument to `addOverload()`:
+Inferred from the type:
 
-```php
-use pocketmine\command\overload\ItemArgumentParser;
-use pocketmine\command\overload\IntegerArgumentParser;
-use pocketmine\item\Item;
-use pocketmine\player\Player;
+| Type | Input |
+|---|---|
+| `int`, `float` | Number |
+| `string` | One word, or a quoted string |
+| `bool` | True or false |
+| `Player` | Online player |
+| `Vector3` | Three coordinates, `~` allowed |
 
-$this->addOverload(
-    function(Player $sender, Player $target, Item $item, int $amount) : void {
-        $item->setCount($amount);
-        $target->getInventory()->addItem($item);
-    },
-    explicitParsers: [
-        "item" => new ItemArgumentParser(),
-        "amount" => new IntegerArgumentParser(1, 64)
-    ]
-);
-```
+Refined with attributes from `pocketmine\command\overload\attribute`:
+
+| Attribute | Effect |
+|---|---|
+| `#[IntRange(min, max)]`, `#[FloatRange(min, max)]` | Bounds |
+| `#[EnumValues("a", "b")]` | Fixed list |
+| `#[DynamicEnum(Provider::class)]` | List from a `DynamicEnumProvider` |
+
+Passed with `explicitParsers`, keyed by parameter name:
+
+| Parser | Effect |
+|---|---|
+| `ItemArgumentParser` | `Item`, with item autocompletion. Required for `Item` parameters |
+| `PlayerOrSelfArgumentParser` | A player, which may be the sender |
+| `GreedyStringArgumentParser` | The rest of the line. Last parameter only |
 
 ## Subcommands
 
-Create subcommand structures by declaring literal string parameters in your closure handler:
+Use a one-value enum so that only the right overload matches:
 
 ```php
-// Overload: /arena join <arenaName: string>
-$this->addOverload(function(Player $sender, string $subcommand, string $arenaName) : void {
-    if($subcommand !== "join") return;
-    // Join arena logic
+use pocketmine\command\overload\attribute\EnumValues;
+
+// /arena join <name>
+$this->addOverload(function(Player $sender, #[EnumValues("join")] string $action, string $name) : void{
+    // ...
 });
 
-// Overload: /arena leave
-$this->addOverload(function(Player $sender, string $subcommand) : void {
-    if($subcommand !== "leave") return;
-    // Leave arena logic
+// /arena leave
+$this->addOverload(function(Player $sender, #[EnumValues("leave")] string $action) : void{
+    // ...
 });
 ```
 
-## Bedrock Item Autocomplete
-
-Using `ItemArgumentParser` maps parameter suggestions to Bedrock canonical item dictionary entries. 
-
-Clients see:
-- Bedrock item icons in the command suggestion popup.
-- Client-side autocomplete for all vanilla item identifiers (e.g. `diamond_sword`, `golden_apple`).
+Command names are case-insensitive: `/KIT` and `/kit` are the same.

@@ -86,5 +86,6 @@ The server creates `nethernet.key` on first start. Players trust this key. If it
 
 Players older than 26.50 that fail to join are on RakNet; check UDP `server-port` and `raknet-port`.
 
-## Easy Way
-If you have an AI available, drop the 'NetherNet-AI-Guide.md' from 'docs/'
+## Guided setup
+
+If you use an AI assistant, give it [NetherNet-AI-Guide.md](https://github.com/Amber-PM/Amber/blob/main/docs/NetherNet-AI-Guide.md) and it will walk you through your case.
