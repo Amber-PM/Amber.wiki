@@ -10,7 +10,7 @@ Clients on different Bedrock versions play on the same server at the same time. 
 | 1.21.0 to 1.21.50 | 685, 686, 712, 729, 748, 766 |
 | 1.21.60 to 1.21.130 | 776, 786, 800, 818, 819, 827, 844, 859, 860, 898 |
 | 26.0 to 26.30 | 924, 944, 975, 1001 |
-| 26.40 to 26.60 | 2168, 2169, 2192, 2193, 2225 |
+| 26.40 to 26.70 | 2168, 2169, 2192, 2193, 2225, 2259 |
 
 Clients on 26.50 and newer connect over NetherNet: see [[NetherNet Setup]].
 
